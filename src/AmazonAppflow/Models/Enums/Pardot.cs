@@ -1,0 +1,111 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonAppflow.Core.Enum;
+
+namespace AmazonAppflow.Models.Enums;
+
+/// <summary>
+/// The operation to be performed on the provided Salesforce Pardot source fields.
+/// </summary>
+[JsonConverter(typeof(StringEnumConverter<Pardot>))]
+public sealed class Pardot : OpenStringEnum<Pardot>
+{
+    private Pardot(string value) : base(value)
+    {
+    }
+
+    public static readonly Pardot Projection = new("PROJECTION");
+
+    public static readonly Pardot EqualTo = new("EQUAL_TO");
+
+    public static readonly Pardot NoOp = new("NO_OP");
+
+    public static readonly Pardot Addition = new("ADDITION");
+
+    public static readonly Pardot Multiplication = new("MULTIPLICATION");
+
+    public static readonly Pardot Division = new("DIVISION");
+
+    public static readonly Pardot Subtraction = new("SUBTRACTION");
+
+    public static readonly Pardot MaskAll = new("MASK_ALL");
+
+    public static readonly Pardot MaskFirstN = new("MASK_FIRST_N");
+
+    public static readonly Pardot MaskLastN = new("MASK_LAST_N");
+
+    public static readonly Pardot ValidateNonNull = new("VALIDATE_NON_NULL");
+
+    public static readonly Pardot ValidateNonZero = new("VALIDATE_NON_ZERO");
+
+    public static readonly Pardot ValidateNonNegative = new("VALIDATE_NON_NEGATIVE");
+
+    public static readonly Pardot ValidateNumeric = new("VALIDATE_NUMERIC");
+
+    public TResult Match<TResult>(Func<TResult> onProjection,
+        Func<TResult> onEqualTo,
+        Func<TResult> onNoOp,
+        Func<TResult> onAddition,
+        Func<TResult> onMultiplication,
+        Func<TResult> onDivision,
+        Func<TResult> onSubtraction,
+        Func<TResult> onMaskAll,
+        Func<TResult> onMaskFirstN,
+        Func<TResult> onMaskLastN,
+        Func<TResult> onValidateNonNull,
+        Func<TResult> onValidateNonZero,
+        Func<TResult> onValidateNonNegative,
+        Func<TResult> onValidateNumeric,
+        Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == Projection => onProjection(),
+            _ when this == EqualTo => onEqualTo(),
+            _ when this == NoOp => onNoOp(),
+            _ when this == Addition => onAddition(),
+            _ when this == Multiplication => onMultiplication(),
+            _ when this == Division => onDivision(),
+            _ when this == Subtraction => onSubtraction(),
+            _ when this == MaskAll => onMaskAll(),
+            _ when this == MaskFirstN => onMaskFirstN(),
+            _ when this == MaskLastN => onMaskLastN(),
+            _ when this == ValidateNonNull => onValidateNonNull(),
+            _ when this == ValidateNonZero => onValidateNonZero(),
+            _ when this == ValidateNonNegative => onValidateNonNegative(),
+            _ when this == ValidateNumeric => onValidateNumeric(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onProjection,
+        Action onEqualTo,
+        Action onNoOp,
+        Action onAddition,
+        Action onMultiplication,
+        Action onDivision,
+        Action onSubtraction,
+        Action onMaskAll,
+        Action onMaskFirstN,
+        Action onMaskLastN,
+        Action onValidateNonNull,
+        Action onValidateNonZero,
+        Action onValidateNonNegative,
+        Action onValidateNumeric,
+        Action<string> otherwise)
+    {
+        if (this == Projection) onProjection();
+        else if (this == EqualTo) onEqualTo();
+        else if (this == NoOp) onNoOp();
+        else if (this == Addition) onAddition();
+        else if (this == Multiplication) onMultiplication();
+        else if (this == Division) onDivision();
+        else if (this == Subtraction) onSubtraction();
+        else if (this == MaskAll) onMaskAll();
+        else if (this == MaskFirstN) onMaskFirstN();
+        else if (this == MaskLastN) onMaskLastN();
+        else if (this == ValidateNonNull) onValidateNonNull();
+        else if (this == ValidateNonZero) onValidateNonZero();
+        else if (this == ValidateNonNegative) onValidateNonNegative();
+        else if (this == ValidateNumeric) onValidateNumeric();
+        else otherwise(Value);
+    }
+}
