@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateConnectorProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.CreateConnectorProfileAsResult(new CreateConnectorProfileOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateConnectorProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateConnectorProfileError> ex)
 **OnSuccess**: <code>[CreateConnectorProfileResponse](src/AmazonAppflow/Models/CreateConnectorProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[CreateConnectorProfileError](src/AmazonAppflow/Errors/CreateConnectorProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateConnectorProfileResponse, CreateConnectorProfileError&gt;&gt; CreateConnectorProfileAsResult(CreateConnectorProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -115,6 +141,30 @@ catch (ApiException<DeleteConnectorProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.DeleteConnectorProfileAsResult(new DeleteConnectorProfileOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -133,6 +183,8 @@ catch (ApiException<DeleteConnectorProfileError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectorProfileError](src/AmazonAppflow/Errors/DeleteConnectorProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteConnectorProfileError&gt;&gt; DeleteConnectorProfileAsResult(DeleteConnectorProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -181,6 +233,30 @@ catch (ApiException<DescribeConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.DescribeConnectorAsResult(new DescribeConnectorOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -199,6 +275,8 @@ catch (ApiException<DescribeConnectorError> ex)
 **OnSuccess**: <code>[DescribeConnectorResponse](src/AmazonAppflow/Models/DescribeConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectorError](src/AmazonAppflow/Errors/DescribeConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeConnectorResponse, DescribeConnectorError&gt;&gt; DescribeConnectorAsResult(DescribeConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -247,6 +325,30 @@ catch (ApiException<DescribeConnectorEntityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.DescribeConnectorEntityAsResult(new DescribeConnectorEntityOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeConnectorEntityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectorServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectorServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -265,6 +367,8 @@ catch (ApiException<DescribeConnectorEntityError> ex)
 **OnSuccess**: <code>[DescribeConnectorEntityResponse](src/AmazonAppflow/Models/DescribeConnectorEntityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectorEntityError](src/AmazonAppflow/Errors/DescribeConnectorEntityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeConnectorEntityResponse, DescribeConnectorEntityError&gt;&gt; DescribeConnectorEntityAsResult(DescribeConnectorEntityOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -313,6 +417,30 @@ catch (ApiException<DescribeConnectorProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.DescribeConnectorProfilesAsResult(new DescribeConnectorProfilesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeConnectorProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -331,6 +459,8 @@ catch (ApiException<DescribeConnectorProfilesError> ex)
 **OnSuccess**: <code>[DescribeConnectorProfilesResponse](src/AmazonAppflow/Models/DescribeConnectorProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectorProfilesError](src/AmazonAppflow/Errors/DescribeConnectorProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeConnectorProfilesResponse, DescribeConnectorProfilesError&gt;&gt; DescribeConnectorProfilesAsResult(DescribeConnectorProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -379,6 +509,30 @@ catch (ApiException<DescribeConnectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.DescribeConnectorsAsResult(new DescribeConnectorsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeConnectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -397,6 +551,8 @@ catch (ApiException<DescribeConnectorsError> ex)
 **OnSuccess**: <code>[DescribeConnectorsResponse](src/AmazonAppflow/Models/DescribeConnectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectorsError](src/AmazonAppflow/Errors/DescribeConnectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeConnectorsResponse, DescribeConnectorsError&gt;&gt; DescribeConnectorsAsResult(DescribeConnectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -445,6 +601,30 @@ catch (ApiException<ListConnectorEntitiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.ListConnectorEntitiesAsResult(new ListConnectorEntitiesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorEntitiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectorServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectorServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -463,6 +643,8 @@ catch (ApiException<ListConnectorEntitiesError> ex)
 **OnSuccess**: <code>[ListConnectorEntitiesResponse](src/AmazonAppflow/Models/ListConnectorEntitiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[ListConnectorEntitiesError](src/AmazonAppflow/Errors/ListConnectorEntitiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorEntitiesResponse, ListConnectorEntitiesError&gt;&gt; ListConnectorEntitiesAsResult(ListConnectorEntitiesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -511,6 +693,30 @@ catch (ApiException<ListConnectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.ListConnectorsAsResult(new ListConnectorsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -529,6 +735,8 @@ catch (ApiException<ListConnectorsError> ex)
 **OnSuccess**: <code>[ListConnectorsResponse](src/AmazonAppflow/Models/ListConnectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[ListConnectorsError](src/AmazonAppflow/Errors/ListConnectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorsResponse, ListConnectorsError&gt;&gt; ListConnectorsAsResult(ListConnectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -577,6 +785,30 @@ catch (ApiException<RegisterConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.RegisterConnectorAsResult(new RegisterConnectorOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RegisterConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectorServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectorServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -595,6 +827,8 @@ catch (ApiException<RegisterConnectorError> ex)
 **OnSuccess**: <code>[RegisterConnectorResponse](src/AmazonAppflow/Models/RegisterConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[RegisterConnectorError](src/AmazonAppflow/Errors/RegisterConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RegisterConnectorResponse, RegisterConnectorError&gt;&gt; RegisterConnectorAsResult(RegisterConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -644,6 +878,31 @@ catch (ApiException<ResetConnectorMetadataCacheError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.ResetConnectorMetadataCacheAsResult(
+    new ResetConnectorMetadataCacheOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -662,6 +921,8 @@ catch (ApiException<ResetConnectorMetadataCacheError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[ResetConnectorMetadataCacheError](src/AmazonAppflow/Errors/ResetConnectorMetadataCacheError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, ResetConnectorMetadataCacheError&gt;&gt; ResetConnectorMetadataCacheAsResult(ResetConnectorMetadataCacheOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -710,6 +971,30 @@ catch (ApiException<UnregisterConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.UnregisterConnectorAsResult(new UnregisterConnectorOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -728,6 +1013,8 @@ catch (ApiException<UnregisterConnectorError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[UnregisterConnectorError](src/AmazonAppflow/Errors/UnregisterConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UnregisterConnectorError&gt;&gt; UnregisterConnectorAsResult(UnregisterConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -776,6 +1063,30 @@ catch (ApiException<UpdateConnectorProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.UpdateConnectorProfileAsResult(new UpdateConnectorProfileOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateConnectorProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -794,6 +1105,8 @@ catch (ApiException<UpdateConnectorProfileError> ex)
 **OnSuccess**: <code>[UpdateConnectorProfileResponse](src/AmazonAppflow/Models/UpdateConnectorProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectorProfileError](src/AmazonAppflow/Errors/UpdateConnectorProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateConnectorProfileResponse, UpdateConnectorProfileError&gt;&gt; UpdateConnectorProfileAsResult(UpdateConnectorProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -843,6 +1156,31 @@ catch (ApiException<UpdateConnectorRegistrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connectors.UpdateConnectorRegistrationAsResult(
+    new UpdateConnectorRegistrationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateConnectorRegistrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectorServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectorServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -861,6 +1199,8 @@ catch (ApiException<UpdateConnectorRegistrationError> ex)
 **OnSuccess**: <code>[UpdateConnectorRegistrationResponse](src/AmazonAppflow/Models/UpdateConnectorRegistrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectorRegistrationError](src/AmazonAppflow/Errors/UpdateConnectorRegistrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateConnectorRegistrationResponse, UpdateConnectorRegistrationError&gt;&gt; UpdateConnectorRegistrationAsResult(UpdateConnectorRegistrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -913,6 +1253,30 @@ catch (ApiException<CancelFlowExecutionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.CancelFlowExecutionsAsResult(new CancelFlowExecutionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelFlowExecutionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -931,6 +1295,8 @@ catch (ApiException<CancelFlowExecutionsError> ex)
 **OnSuccess**: <code>[CancelFlowExecutionsResponse](src/AmazonAppflow/Models/CancelFlowExecutionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[CancelFlowExecutionsError](src/AmazonAppflow/Errors/CancelFlowExecutionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelFlowExecutionsResponse, CancelFlowExecutionsError&gt;&gt; CancelFlowExecutionsAsResult(CancelFlowExecutionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -979,6 +1345,30 @@ catch (ApiException<CreateFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.CreateFlowAsResult(new CreateFlowOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectorServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectorServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -997,6 +1387,8 @@ catch (ApiException<CreateFlowError> ex)
 **OnSuccess**: <code>[CreateFlowResponse](src/AmazonAppflow/Models/CreateFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[CreateFlowError](src/AmazonAppflow/Errors/CreateFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFlowResponse, CreateFlowError&gt;&gt; CreateFlowAsResult(CreateFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1045,6 +1437,30 @@ catch (ApiException<DeleteFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.DeleteFlowAsResult(new DeleteFlowOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1063,6 +1479,8 @@ catch (ApiException<DeleteFlowError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[DeleteFlowError](src/AmazonAppflow/Errors/DeleteFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteFlowError&gt;&gt; DeleteFlowAsResult(DeleteFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1111,6 +1529,30 @@ catch (ApiException<DescribeFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.DescribeFlowAsResult(new DescribeFlowOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1129,6 +1571,8 @@ catch (ApiException<DescribeFlowError> ex)
 **OnSuccess**: <code>[DescribeFlowResponse](src/AmazonAppflow/Models/DescribeFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[DescribeFlowError](src/AmazonAppflow/Errors/DescribeFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeFlowResponse, DescribeFlowError&gt;&gt; DescribeFlowAsResult(DescribeFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1177,6 +1621,31 @@ catch (ApiException<DescribeFlowExecutionRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.DescribeFlowExecutionRecordsAsResult(
+    new DescribeFlowExecutionRecordsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeFlowExecutionRecordsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1195,6 +1664,8 @@ catch (ApiException<DescribeFlowExecutionRecordsError> ex)
 **OnSuccess**: <code>[DescribeFlowExecutionRecordsResponse](src/AmazonAppflow/Models/DescribeFlowExecutionRecordsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[DescribeFlowExecutionRecordsError](src/AmazonAppflow/Errors/DescribeFlowExecutionRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeFlowExecutionRecordsResponse, DescribeFlowExecutionRecordsError&gt;&gt; DescribeFlowExecutionRecordsAsResult(DescribeFlowExecutionRecordsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1243,6 +1714,30 @@ catch (ApiException<ListFlowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.ListFlowsAsResult(new ListFlowsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFlowsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1261,6 +1756,8 @@ catch (ApiException<ListFlowsError> ex)
 **OnSuccess**: <code>[ListFlowsResponse](src/AmazonAppflow/Models/ListFlowsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[ListFlowsError](src/AmazonAppflow/Errors/ListFlowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFlowsResponse, ListFlowsError&gt;&gt; ListFlowsAsResult(ListFlowsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1309,6 +1806,30 @@ catch (ApiException<StartFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.StartFlowAsResult(new StartFlowOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetServiceQuotaExceededException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ServiceQuotaExceededException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1327,6 +1848,8 @@ catch (ApiException<StartFlowError> ex)
 **OnSuccess**: <code>[StartFlowResponse](src/AmazonAppflow/Models/StartFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[StartFlowError](src/AmazonAppflow/Errors/StartFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartFlowResponse, StartFlowError&gt;&gt; StartFlowAsResult(StartFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1375,6 +1898,30 @@ catch (ApiException<StopFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.StopFlowAsResult(new StopFlowOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUnsupportedOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UnsupportedOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1393,6 +1940,8 @@ catch (ApiException<StopFlowError> ex)
 **OnSuccess**: <code>[StopFlowResponse](src/AmazonAppflow/Models/StopFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[StopFlowError](src/AmazonAppflow/Errors/StopFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopFlowResponse, StopFlowError&gt;&gt; StopFlowAsResult(StopFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1441,6 +1990,30 @@ catch (ApiException<UpdateFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.UpdateFlowAsResult(new UpdateFlowOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectorServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectorServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1459,6 +2032,8 @@ catch (ApiException<UpdateFlowError> ex)
 **OnSuccess**: <code>[UpdateFlowResponse](src/AmazonAppflow/Models/UpdateFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowError](src/AmazonAppflow/Errors/UpdateFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowResponse, UpdateFlowError&gt;&gt; UpdateFlowAsResult(UpdateFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1514,6 +2089,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1532,6 +2134,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonAppflow/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonAppflow/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1580,6 +2184,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1598,6 +2226,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonAppflow/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1650,6 +2280,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1668,6 +2326,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAppflow/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonAppflow/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

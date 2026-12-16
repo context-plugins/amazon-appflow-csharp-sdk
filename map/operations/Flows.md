@@ -11,6 +11,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `CancelFlowExecutions(CancelFlowExecutionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CancelFlowExecutionsResponse`
+- **Result**: `Task<ApiResult<CancelFlowExecutionsResponse, CancelFlowExecutionsError>> CancelFlowExecutionsAsResult(CancelFlowExecutionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelFlowExecutionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateFlow(CreateFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateFlowResponse`
+- **Result**: `Task<ApiResult<CreateFlowResponse, CreateFlowError>> CreateFlowAsResult(CreateFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectorServerException([NotNullWhen(true)] out ConnectorServerException? value)` [400] · `TryGetConnectorAuthenticationException([NotNullWhen(true)] out ConnectorAuthenticationException? value)` [401] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteFlow(DeleteFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteFlowError>> DeleteFlowAsResult(DeleteFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +73,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeFlow(DescribeFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeFlowResponse`
+- **Result**: `Task<ApiResult<DescribeFlowResponse, DescribeFlowError>> DescribeFlowAsResult(DescribeFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +91,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeFlowExecutionRecords(DescribeFlowExecutionRecordsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeFlowExecutionRecordsResponse`
+- **Result**: `Task<ApiResult<DescribeFlowExecutionRecordsResponse, DescribeFlowExecutionRecordsError>> DescribeFlowExecutionRecordsAsResult(DescribeFlowExecutionRecordsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFlowExecutionRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -105,6 +110,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListFlows(ListFlowsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListFlowsResponse`
+- **Result**: `Task<ApiResult<ListFlowsResponse, ListFlowsError>> ListFlowsAsResult(ListFlowsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFlowsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -122,6 +128,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartFlow(StartFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartFlowResponse`
+- **Result**: `Task<ApiResult<StartFlowResponse, StartFlowError>> StartFlowAsResult(StartFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -141,6 +148,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopFlow(StopFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StopFlowResponse`
+- **Result**: `Task<ApiResult<StopFlowResponse, StopFlowError>> StopFlowAsResult(StopFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUnsupportedOperationException([NotNullWhen(true)] out UnsupportedOperationException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -160,6 +168,7 @@ Accessor: `client.Flows` · Source: `src/AmazonAppflow/Api/Flows.cs` · 9 operat
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateFlow(UpdateFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateFlowResponse`
+- **Result**: `Task<ApiResult<UpdateFlowResponse, UpdateFlowError>> UpdateFlowAsResult(UpdateFlowOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectorServerException([NotNullWhen(true)] out ConnectorServerException? value)` [400] · `TryGetConnectorAuthenticationException([NotNullWhen(true)] out ConnectorAuthenticationException? value)` [401] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
